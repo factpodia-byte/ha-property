@@ -4,6 +4,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const inr=n=>n.toLocaleString('en-IN');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cur=document.querySelector('.cur');
+let io;
 
 /* ---------- listings (sample inventory) ---------- */
 const L=[
@@ -114,6 +115,7 @@ if(pd){
     $('#p-price').textContent=x.por?'Price on request':'₹'+x.cr+' Cr*';
     $('#p-facts').innerHTML=[['Configuration',x.bhk],[x.k==='plot'?'Plot area':'Built-up area',inr(x.sq)+' sq ft'],x.k==='plot'||x.st.startsWith('Possession')?['RERA no.','PRM/KA/RERA/1251/XXX']:['Approvals','OC received'],['Status',x.st]].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
     $('#p-gal').innerHTML=x.img.map((m,i)=>`<button class="g${i===0?' big':''}" data-i="${i}" aria-label="Open photo ${i+1}"><img src="${pic(m,i>0)}" alt="${esc(x.n)}, photo ${i+1}"></button>`).join('')+`<span class="gcount">${x.img.length} photos</span>`;
+    $('#p-gal').dataset.n=x.img.length;
     $('#p-story').textContent=x.story;
     $('#p-feat').innerHTML=x.feat.map(f=>`<li>${esc(f)}</li>`).join('');
     $('#p-near').innerHTML=x.near.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
@@ -143,7 +145,6 @@ $$('form[data-enq]').forEach(f=>f.addEventListener('submit',e=>{
 }));
 
 /* ---------- reveal on scroll ---------- */
-let io;
 function observe(){
   if(!('IntersectionObserver' in window)||reduce){$$('.rv').forEach(e=>e.classList.add('in'));return}
   io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});

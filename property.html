@@ -17,6 +17,8 @@
 #p-gal .g:hover img{transform:scale(1.04)}
 #p-gal .big{grid-row:span 2}
 #p-gal .g:nth-child(4){grid-column:span 2}
+#p-gal[data-n="3"]{grid-template-columns:2fr 1fr}
+#p-gal[data-n="3"] .g:nth-child(4){grid-column:auto}
 .gcount{position:absolute;right:14px;bottom:14px;background:rgba(244,241,234,.92);color:#17160f;font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none}
 @media(max-width:760px){#p-gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}#p-gal .big{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}#p-gal .g:not(.big){aspect-ratio:1}#p-gal .g:nth-child(4){grid-column:auto}}
 .ttl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:clamp(36px,5vw,64px) 30px;border-bottom:1px solid var(--line)}
