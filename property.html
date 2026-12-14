@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property · HA Property</title>
+<meta name="claude:search" content="Property detail page for a single HA Property listing in Bengaluru, with a photo gallery and lightbox, price, key facts, story, features, drive times, a legal diligence checklist and a private viewing form with day picker. Styled like a luxury brokerage listing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.top{padding-top:110px}
+#p-gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:min(78vh,720px);position:relative}
+#p-gal .g{border:0;padding:0;overflow:hidden;cursor:zoom-in;background:#cfc8b8}
+#p-gal .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+#p-gal .g:hover img{transform:scale(1.04)}
+#p-gal .big{grid-row:span 2}
+#p-gal .g:nth-child(4){grid-column:span 2}
+.gcount{position:absolute;right:14px;bottom:14px;background:rgba(244,241,234,.92);color:#17160f;font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none}
+@media(max-width:760px){#p-gal{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}#p-gal .big{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}#p-gal .g:not(.big){aspect-ratio:1}#p-gal .g:nth-child(4){grid-column:auto}}
+.ttl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:clamp(36px,5vw,64px) 30px;border-bottom:1px solid var(--line)}
+.ttl h1{font-size:clamp(34px,4.4vw,60px)}
+#p-price{font:300 clamp(30px,3vw,42px)/1 var(--serif)}
+#p-tag{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.ttl{grid-template-columns:1fr}}
+#p-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+#p-facts div{padding:22px 0;display:grid;gap:4px}
+#p-facts span{font-size:13px;color:var(--mute)}
+#p-facts b{font:400 20px var(--serif)}
+@media(max-width:700px){#p-facts{grid-template-columns:1fr 1fr}}
+.body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);padding-block:clamp(50px,7vw,100px)}
+#p-story{font:300 clamp(20px,1.8vw,24px)/1.55 var(--serif)}
+.sec{margin-top:56px}
+.sec h3{margin-bottom:18px}
+#p-feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+#p-feat li{padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+#p-near{list-style:none;padding:0;margin:0}
+#p-near li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+#p-near b{font-weight:500;white-space:nowrap}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.dd div{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.dd i{width:22px;height:22px;flex:none;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.dd i::after{content:"";width:8px;height:4px;border:solid #f4f1ea;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+@media(max-width:560px){#p-feat,.dd{grid-template-columns:1fr}}
+.side{position:sticky;top:110px;align-self:start;background:var(--paper);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+.side h3{font-size:24px}
+.adv{display:flex;gap:14px;align-items:center;margin:18px 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.adv span.av{width:48px;height:48px;border-radius:50%;background:var(--green);color:#f4f1ea;display:grid;place-items:center;font:500 14px var(--sans);letter-spacing:.1em;flex:none}
+#days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 18px}
+#days button{display:grid;justify-items:center;gap:0;padding:8px 0;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:400 12px var(--sans);min-height:64px}
+#days b{font:400 20px/1.2 var(--sans)}
+#days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side form{display:grid;gap:14px}
+.side .btn{justify-content:center;margin-top:6px}
+@media(max-width:900px){.body{grid-template-columns:1fr}.side{position:static}}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,14,12,.96);display:grid;place-items:center}
+#lb[hidden]{display:none}
+#lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+#lb button{position:absolute;background:none;border:1px solid rgba(244,241,234,.4);color:#f4f1ea;width:54px;height:54px;border-radius:50%;font-size:20px;cursor:pointer}
+#lb .x{top:20px;right:20px}#lb .pv{left:20px;top:50%}#lb .nx{right:20px;top:50%}
+#lb .lc{position:absolute;bottom:22px;color:#cfcabd;font-size:14px}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"></div>
+<header class="hd paper">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HA Property, home"><svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92V40a32 32 0 0 1 64 0v52"/><path d="M24 92V54M56 92V54M22 56l18-18 18 18M24 72h32"/></svg><div><b>HA PROPERTY</b><small>BENGALURU</small></div></a>
+    <nav class="nav" aria-label="Main"><a class="ul" href="properties.html">Properties</a><a class="ul" href="locations.html">Locations</a><a class="ul" href="contact.html#about">About us</a><a class="ul" href="contact.html#faq">Buyer's guide</a><a class="ul" href="contact.html#enquire">Contact</a></nav>
+    <a class="tel" href="tel:+918000000000">+91 80 0000 0000</a>
+    <a class="btn" href="contact.html#enquire"><span>Book a site visit</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="drawer"><a href="properties.html">Properties</a><a href="locations.html">Locations</a><a href="contact.html#about">About us</a><a href="contact.html#faq">Buyer's guide</a><a href="contact.html#enquire">Contact</a><p>Viewings Monday to Saturday, by appointment.</p></div>
+<main>
+
+<div id="pd" class="wrap top">
+  <div id="p-gal" class="rv img in"></div>
+  <div class="ttl">
+    <div><div id="p-tag"></div><h1 id="p-title"></h1><div id="p-area" class="lede" style="margin-top:12px"></div></div>
+    <div style="text-align:right"><div id="p-price"></div><p class="note" style="margin-top:8px">*Excludes stamp duty, registration and GST</p><a class="btn line" style="margin-top:16px" href="#enq"><span>Request brochure</span></a></div>
+  </div>
+  <div id="p-facts"></div>
+  <div class="body">
+    <div>
+      <div class="kicker">Overview</div>
+      <p id="p-story"></p>
+      <div class="sec"><h3>Highlights</h3><ul id="p-feat"></ul></div>
+      <div class="sec"><h3>Location advantages</h3><ul id="p-near"></ul><p class="note" style="margin-top:12px">Drive times are typical off-peak estimates. Bengaluru traffic will have its say.</p></div>
+      <div class="sec"><h3>Documents verified</h3><div class="dd"><div><i></i>30-year title chain verified</div><div><i></i>Encumbrance certificate clear</div><div><i></i>Khata and tax records checked</div><div><i></i>Layout and building approvals</div><div><i></i>RERA registration where applicable</div><div><i></i>OC and CC for completed homes</div></div><p class="note" style="margin-top:12px">The full written note is shared with serious buyers before any token payment.</p></div>
+    </div>
+    <aside class="side" id="enq">
+      <h3>Book a site visit</h3>
+      <div class="adv"><span class="av">HA</span><div>Your advisor will confirm the time by phone, usually within the same working day.</div></div>
+      <div class="fld">Choose a day</div>
+      <div id="days"></div>
+      <form data-enq novalidate>
+        <label class="fld">Full name<input name="name" autocomplete="name" id="p-name"></label>
+        <label class="fld">Mobile<input name="phone" type="tel" inputmode="tel" autocomplete="tel" id="p-phone"></label>
+        <label class="fld">Message<textarea id="p-msg"></textarea></label>
+        <button class="btn" type="submit"><span>Confirm site visit</span><span class="ar">→</span></button>
+        <p class="ok" role="status"></p>
+      </form>
+    </aside>
+  </div>
+  <p class="note">Sample listing for this preview. Details, prices and photographs are illustrative.</p>
+</div>
+<section class="band">
+  <div class="wrap"><div class="kicker">You may also like</div><h2 style="margin-bottom:48px">More from the collection</h2><div class="cards" id="p-more"></div></div>
+</section>
+<div id="lb" hidden role="dialog" aria-label="Photo viewer"><img alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous photo">←</button><button class="nx" aria-label="Next photo">→</button><span class="lc"></span></div>
+
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="big">HA Property is a Bengaluru real estate advisory for villas, gated community plots and luxury apartments.</p></div>
+      <div><h4>Explore</h4><ul><li><a class="ul" href="properties.html#villas">Villas</a></li><li><a class="ul" href="properties.html#plots">Gated plots</a></li><li><a class="ul" href="properties.html#residences">Residences</a></li><li><a class="ul" href="locations.html">Locations</a></li></ul></div>
+      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li><li><a class="ul" href="contact.html#about">About HA Property</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bengaluru, Karnataka</li><li>+91 80 0000 0000</li><li>hello@haproperty.in</li><li>Mon to Sat, 10am to 7pm</li></ul></div>
+    </div>
+    <p class="disc">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices marked * exclude stamp duty, registration charges, GST where applicable and other statutory charges. Images are representative. Please verify project details, including RERA registration, on the Karnataka RERA website before purchase.</p>
+    <div class="bot"><span>© 2026 HA Property. Bengaluru.</span><span>Phone and email are placeholders. Photography from Unsplash, used as preview imagery.</span></div>
+  </div>
+</footer>
+<div class="cur" aria-hidden="true">View</div>
+<script src="js/site.js"></script>
+</body>
+</html>

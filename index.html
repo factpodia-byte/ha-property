@@ -9,25 +9,179 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<style>
+.hero{position:relative;height:100svh;min-height:620px;color:#f4f1ea;overflow:hidden;background:#11241d}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.slide.on img{animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,16,12,.55),rgba(8,16,12,0) 65%),linear-gradient(180deg,rgba(8,16,12,.5) 0,rgba(8,16,12,0) 25%,rgba(8,16,12,.15) 55%,rgba(8,16,12,.75) 100%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(36px,6vw,72px)}
+.hero h1{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hgrid{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:end}
+.hform{background:rgba(12,22,18,.72);backdrop-filter:blur(10px);padding:26px;display:grid;gap:12px;border:1px solid rgba(244,241,234,.18);animation:fade 1.4s .9s both}
+.hform b{font-weight:400;font-size:22px}.hform>p{font-size:14px;color:#cfcabd;margin-top:-6px}
+.hform .fld{color:#cfcabd}.hform .fld input,.hform .fld select{color:#fff;border-color:rgba(244,241,234,.35)}
+.hform .ok{border-color:#e2cfa6;font-size:14px}
+@media(max-width:980px){.hero{height:auto;min-height:100svh}.hero .wrap{grid-template-columns:1fr;padding-top:140px}.hform{max-width:460px}}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:clamp(26px,4vw,44px);padding-top:24px;border-top:1px solid rgba(244,241,234,.3)}
+.hero .row p{max-width:44ch;color:#dcd8cc;font-size:17px;animation:fade 1.4s .6s both}
+.quick{display:flex;flex-wrap:wrap;gap:10px;animation:fade 1.4s .8s both}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(244,241,234,.5);font-size:13px!important;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-size:15px;backdrop-filter:blur(6px);background:rgba(244,241,234,.06);transition:background .3s,color .3s}
+.quick a:hover{background:#f4f1ea;color:#17160f}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.intro .st{font:300 clamp(24px,2.6vw,36px)/1.35 var(--serif)}
+.intro .st em{color:var(--brass2)}
+.kan{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-top:40px;color:var(--mute);font-size:14px}
+.kan b{font:400 40px/1 "Noto Serif Kannada",var(--serif);color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr;gap:28px}
+.duo .a{aspect-ratio:4/5;width:78%;margin-left:auto}
+.duo .b{aspect-ratio:5/4;width:62%;margin-top:-26%;position:relative;z-index:1;border:10px solid var(--bg)}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(18px,2vw,28px)}
+.col{position:relative;display:block;text-decoration:none;color:#f4f1ea;overflow:hidden}
+.col.big{grid-row:span 2;aspect-ratio:auto;min-height:640px}
+.col:not(.big){aspect-ratio:16/10}
+.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.col:hover img{transform:scale(1.05)}
+.col::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,16,12,.7))}
+.col>div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,3vw,36px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.col h3{font-size:clamp(24px,2.4vw,32px);font-weight:300}
+.col>div p{font-size:14px;color:#dcd8cc;max-width:30ch;margin-top:6px}
+.col .go{width:48px;height:48px;flex:none;border:1px solid rgba(244,241,234,.6);display:grid;place-items:center;transition:background .3s,color .3s}
+.col:hover .go{background:#f4f1ea;color:#17160f}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.col.big{min-height:0;aspect-ratio:4/5}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+#featured{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(4vw,18px);scroll-padding-inline:max(4vw,18px)}
+#featured::-webkit-scrollbar{display:none}
+#featured .card{flex:0 0 clamp(280px,30vw,420px);scroll-snap-align:start}
+.city{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.city .ph{aspect-ratio:5/4}
+.nums{display:grid;gap:0;margin-top:36px}
+.nums div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.nums b{font:300 clamp(26px,2.6vw,34px)/1 var(--serif)}
+.nums span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.city{grid-template-columns:1fr}}
+.way{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.way div{border-top:1px solid var(--ink);padding-top:22px}
+.way h3{margin-bottom:12px}
+.way p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.way{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.way{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<!-- Full site content from original zip - images referenced relatively -->
+<div class="curtain" aria-hidden="true"></div>
+<header class="hd over">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HA Property, home"><svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92V40a32 32 0 0 1 64 0v52"/><path d="M24 92V54M56 92V54M22 56l18-18 18 18M24 72h32"/></svg><div><b>HA PROPERTY</b><small>BENGALURU</small></div></a>
+    <nav class="nav" aria-label="Main"><a class="ul" href="properties.html">Properties</a><a class="ul" href="locations.html">Locations</a><a class="ul" href="contact.html#about">About us</a><a class="ul" href="contact.html#faq">Buyer's guide</a><a class="ul" href="contact.html#enquire">Contact</a></nav>
+    <a class="tel" href="tel:+918000000000">+91 80 0000 0000</a>
+    <a class="btn" href="contact.html#enquire"><span>Book a site visit</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="drawer"><a href="properties.html">Properties</a><a href="locations.html">Locations</a><a href="contact.html#about">About us</a><a href="contact.html#faq">Buyer's guide</a><a href="contact.html#enquire">Contact</a><p>Viewings Monday to Saturday, by appointment.</p></div>
 <main>
-  <section class="hero">
-    <div class="slide on"><img src="img/villa-sunlit.jpg" alt="Luxury villa"></div>
-    <div class="wrap">
-      <h1>HA Property</h1>
-      <p>Bengaluru luxury real estate advisory</p>
-      <a class="btn" href="contact.html">Book a viewing</a>
+
+<section class="hero" aria-label="Featured homes">
+  <div class="slide on"><img src="img/villa-dusk.jpg" alt="Modern villa with timber cladding, lit at dusk under a eucalyptus tree"></div>
+  <div class="slide"><img src="img/villa-pool.jpg" alt="White villa with a pool and garden lounge"></div>
+  <div class="slide"><img src="img/blr-night.jpg" alt="Gated villa community in Bengaluru at night"></div>
+  <div class="wrap">
+    <div class="hgrid"><div><div class="kicker" style="color:#e2cfa6">Villas · Plots · Luxury apartments</div><h1><span class="mask"><span>Verified luxury homes</span></span><span class="mask"><span>in Bangalore</span></span></h1>
+    <div class="row">
+      <p>Every property we list is visited by our team and its documents checked by our lawyers before it is shown to you.</p>
+      <div class="quick"><a href="properties.html#villas">Villas</a><a href="properties.html#plots">Gated plots</a><a href="properties.html#residences">Luxury apartments</a></div>
+    </div></div></div>
+    <form class="hform" data-enq novalidate><b>Book a site visit</b><p>Our advisor will call you within one working day.</p><label class="fld">Name<input name="name" id="h-name" autocomplete="name"></label><label class="fld">Mobile<input name="phone" id="h-phone" type="tel" inputmode="tel" autocomplete="tel"></label><label class="fld">Interested in<select id="h-type"><option>Villa</option><option>Gated community plot</option><option>Luxury apartment</option></select></label><button class="btn light" type="submit"><span>Request a call</span></button><p class="ok" role="status"></p></form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <div>
+      <div class="kicker">About us</div>
+      <p class="st rv up">HA Property is a Bangalore advisory for buyers of villas, plots and luxury apartments. We list fewer homes than the big portals, because we only list what we have visited ourselves and checked on paper.</p>
+      <p style="margin-top:36px"><a class="btn line" href="contact.html#about"><span>How we work</span><span class="ar">→</span></a></p>
     </div>
-  </section>
-  <!-- Additional sections omitted for length in this push; full original content available in local extraction -->
+    <div class="duo">
+      <div class="ph a rv img"><img src="img/living-s.jpg" alt="Open living room with timber wall and garden view" loading="lazy"></div>
+      <div class="ph b rv img"><img src="img/villa-garden-s.jpg" alt="Villa terrace with planting and pool" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">The collections</div><h2>What we deal in</h2></div><p class="lede">We work in three segments only, so the person advising you knows each market by builder, by street, and by the paperwork behind it.</p></div>
+    <div class="cols">
+      <a class="col big rv img" href="properties.html#villas"><img src="img/villa-wood.jpg" alt="Villa with teak soffits and infinity pool" loading="lazy"><div><div><h3>Signature villas</h3><p>Independent and gated villas from 3,500 sq ft, with gardens, pools and room to breathe.</p></div><span class="go">→</span></div></a>
+      <a class="col rv img" href="properties.html#plots"><img src="img/land-aerial-s.jpg" alt="Aerial view of open land and tree cover" loading="lazy"><div><div><h3>Gated plots</h3><p>Clear-title plots in approved layouts, ready to build on.</p></div><span class="go">→</span></div></a>
+      <a class="col rv img" href="properties.html#residences"><img src="img/living-sky-s.jpg" alt="High-floor apartment living room with city view" loading="lazy"><div><div><h3>Luxury apartments</h3><p>High-floor apartments, duplexes and penthouses.</p></div><span class="go">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap head"><div><div class="kicker">On the market now</div><h2>Featured properties</h2></div><div class="arrows"><button id="fprev" aria-label="Previous">←</button><button id="fnext" aria-label="Next">→</button></div></div>
+  <div id="featured" tabindex="0" aria-label="Featured properties"></div>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:36px"><p class="note">Sample listings for this preview. Replace with live inventory and RERA numbers before launch.</p><a class="ul" href="properties.html">View all properties →</a></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>Whitefield</span><span>Hebbal</span><span>Devanahalli</span><span>Sarjapur Road</span><span>Lavelle Road</span><span>Yelahanka</span><span>Budigere</span><span>Indiranagar</span><span>Whitefield</span><span>Hebbal</span><span>Devanahalli</span><span>Sarjapur Road</span><span>Lavelle Road</span><span>Yelahanka</span><span>Budigere</span><span>Indiranagar</span></div></div>
+
+<section class="band">
+  <div class="wrap city">
+    <div><div class="ph rv img"><img src="img/blr-night.jpg" alt="Lit villa community and towers in Bengaluru at dusk" loading="lazy"></div><div class="cap"><span>North-east Bengaluru after the evening rain.</span></div></div>
+    <div>
+      <div class="kicker">The city</div>
+      <h2>Where to buy in Bangalore</h2>
+      <p class="lede" style="margin-top:20px">The airport corridor and the eastern tech belt now price villas above many central apartments. Average asking price for villas, per sq ft:</p>
+      <div class="nums"><div><span>Budigere Road</span><b>₹27,708</b></div><div><span>Whitefield</span><b>₹17,286</b></div><div><span>North Bengaluru</span><b>₹17,110</b></div></div>
+      <p class="note" style="margin-top:14px">Source: Square Yards asking-price data, accessed December 2026.</p>
+      <p style="margin-top:30px"><a class="btn line" href="locations.html"><span>Explore locations</span><span class="ar">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><div class="kicker">The HA way</div><h2>Why buyers work with us</h2></div></div>
+    <div class="way">
+      <div class="rv up"><h3>Fewer listings</h3><p>A short list of homes we have inspected ourselves, not every property in the city with a phone number attached.</p></div>
+      <div class="rv up"><h3>Papers first</h3><p>Title, khata, approvals and RERA are checked before a property is shown. You get the findings in writing.</p></div>
+      <div class="rv up"><h3>One advisor</h3><p>The person who takes your first call is the one who stands with you at registration.</p></div>
+      <div class="rv up"><h3>Private viewings</h3><p>Appointment-only visits, grouped into one morning, with no sales pressure on the day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="bg" data-px="12"><img src="img/villa-sunlit.jpg" alt="" loading="lazy"></div>
+  <div class="wrap"><h2>Many of our best homes are sold before they are listed.</h2><a class="btn light" href="contact.html#enquire"><span>Book a site visit</span><span class="ar">→</span></a></div>
+</section>
+
 </main>
 <footer class="ft">
   <div class="wrap">
-    <p>© 2026 HA Property. Bengaluru.</p>
+    <div class="top">
+      <div><p class="big">HA Property is a Bengaluru real estate advisory for villas, gated community plots and luxury apartments.</p></div>
+      <div><h4>Explore</h4><ul><li><a class="ul" href="properties.html#villas">Villas</a></li><li><a class="ul" href="properties.html#plots">Gated plots</a></li><li><a class="ul" href="properties.html#residences">Residences</a></li><li><a class="ul" href="locations.html">Locations</a></li></ul></div>
+      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li><li><a class="ul" href="contact.html#about">About HA Property</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bengaluru, Karnataka</li><li>+91 80 0000 0000</li><li>hello@haproperty.in</li><li>Mon to Sat, 10am to 7pm</li></ul></div>
+    </div>
+    <p class="disc">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices marked * exclude stamp duty, registration charges, GST where applicable and other statutory charges. Images are representative. Please verify project details, including RERA registration, on the Karnataka RERA website before purchase.</p>
+    <div class="bot"><span>© 2026 HA Property. Bengaluru.</span><span>Phone and email are placeholders. Photography from Unsplash, used as preview imagery.</span></div>
   </div>
 </footer>
+<div class="cur" aria-hidden="true">View</div>
 <script src="js/site.js"></script>
 </body>
 </html>
