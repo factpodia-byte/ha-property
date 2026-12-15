@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Properties · HA Property</title>
-<meta name="claude:search" content="Property listings page for HA Property in Bengaluru. Visitors filter villas, gated plots and luxury residences by area, budget and sort order, and open a listing. Large portrait photo cards with price, size and price per square foot, like a luxury brokerage collection page.">
+<meta name="description" content="Browse verified villas, gated plots, and luxury apartments for sale and rent in Bengaluru with HA Property.">
+<link rel="canonical" href="https://ha-property-ampex1.vercel.app/properties.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Properties · HA Property">
+<meta property="og:image" content="https://ha-property-ampex1.vercel.app/img/villa-pool.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
@@ -12,12 +16,13 @@
 <style>
 .bar{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--line);transition:top .4s var(--ease)}
 .hd:not(.hide)~main .bar{top:84px}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-block:14px}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding-block:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:all .3s}
+.chips button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:all .3s}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar .fld{grid-auto-flow:column;align-items:center;gap:10px}
-.bar .fld select{min-width:150px;border:0}
+.bar .fld{grid-auto-flow:column;align-items:center;gap:8px}
+.bar .fld select,.bar .fld input{min-width:110px;border:0;min-height:40px;padding:6px 0}
+.bar .fld input{width:76px;min-width:76px;border-bottom:1px solid var(--line)}
 #n{margin-left:auto;color:var(--mute);font-size:14px}
 .empty{grid-column:1/-1;text-align:center;padding:80px 20px;border:1px solid var(--line)}
 .empty .lede{margin-inline:auto}
@@ -30,7 +35,7 @@
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="HA Property, home"><svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92V40a32 32 0 0 1 64 0v52"/><path d="M24 92V54M56 92V54M22 56l18-18 18 18M24 72h32"/></svg><div><b>HA PROPERTY</b><small>BENGALURU</small></div></a>
     <nav class="nav" aria-label="Main"><a class="ul" href="properties.html" aria-current=page>Properties</a><a class="ul" href="locations.html">Locations</a><a class="ul" href="contact.html#about">About us</a><a class="ul" href="contact.html#faq">Buyer's guide</a><a class="ul" href="contact.html#enquire">Contact</a></nav>
-    <a class="tel" href="tel:+918000000000">+91 80 0000 0000</a>
+    <a class="tel" data-cfg-phone href="tel:+918000000000">+91 80 0000 0000</a>
     <a class="btn" href="contact.html#enquire"><span>Book a site visit</span></a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -40,16 +45,21 @@
 
 <section class="phead">
   <div class="wrap row">
-    <div><div class="kicker">The collection</div><h1><span class="mask"><span>Properties for sale</span></span><span class="mask"><span>in Bangalore</span></span></h1></div>
+    <div><div class="kicker">The collection</div><h1><span class="mask"><span>Properties for sale</span></span><span class="mask"><span>&amp; rent in Bengaluru</span></span></h1></div>
     <p class="lede">Every property here has been visited by an HA advisor and passed our legal checks. What you do not see, we often know about: ask us for off-market options.</p>
   </div>
 </section>
 <div class="bar">
   <div class="wrap">
     <div class="chips" role="group" aria-label="Property type"><button data-t="all" aria-pressed="true">All</button><button data-t="villa" data-h="villas">Villas</button><button data-t="plot" data-h="plots">Gated plots</button><button data-t="residence" data-h="residences">Apartments</button></div>
-    <label class="fld">Location<select id="f-loc"><option value="all">All locations</option><option value="North Bengaluru">North Bangalore</option><option value="Whitefield">East Bangalore, Whitefield</option><option value="Sarjapur Road">Sarjapur Road</option><option value="Central Bengaluru">Central Bangalore</option></select></label>
+    <label class="fld">Listing<select id="f-status"><option value="all">Buy &amp; Rent</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></label>
+    <label class="fld">Location<select id="f-loc"><option value="all">All locations</option><option value="Whitefield">Whitefield</option><option value="Sarjapur Road">Sarjapur Road</option><option value="Electronic City">Electronic City</option><option value="Marathahalli">Marathahalli</option><option value="Hebbal">Hebbal</option><option value="Yelahanka">Yelahanka</option><option value="HSR Layout">HSR Layout</option><option value="Devanahalli">Devanahalli</option><option value="Central Bengaluru">Central Bengaluru</option></select></label>
+    <label class="fld">Beds<select id="f-beds"><option value="all">Any</option><option value="3">3+ BHK</option><option value="4">4+ BHK</option><option value="5">5+ BHK</option></select></label>
     <label class="fld">Budget<select id="f-bud"><option value="all">Any</option><option value="0-3">Under ₹3 Cr</option><option value="3-8">₹3 Cr to ₹8 Cr</option><option value="8-15">₹8 Cr to ₹15 Cr</option><option value="15-999">Above ₹15 Cr</option></select></label>
-    <label class="fld">Sort<select id="f-sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="sz">Largest first</option></select></label>
+    <label class="fld">Min Cr<input id="f-min" type="number" min="0" step="0.5" placeholder="0"></label>
+    <label class="fld">Max Cr<input id="f-max" type="number" min="0" step="0.5" placeholder="25"></label>
+    <label class="fld">Sort<select id="f-sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="sz">Largest first</option></select></label>
+    <button class="btn line" id="f-reset" type="button" style="min-height:38px;padding:0 14px">Reset</button>
     <span id="n"></span>
   </div>
 </div>
@@ -67,14 +77,15 @@
     <div class="top">
       <div><p class="big">HA Property is a Bengaluru real estate advisory for villas, gated community plots and luxury apartments.</p></div>
       <div><h4>Explore</h4><ul><li><a class="ul" href="properties.html#villas">Villas</a></li><li><a class="ul" href="properties.html#plots">Gated plots</a></li><li><a class="ul" href="properties.html#residences">Residences</a></li><li><a class="ul" href="locations.html">Locations</a></li></ul></div>
-      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li><li><a class="ul" href="contact.html#about">About HA Property</a></li></ul></div>
-      <div><h4>Visit</h4><ul><li>Bengaluru, Karnataka</li><li>+91 80 0000 0000</li><li>hello@haproperty.in</li><li>Mon to Sat, 10am to 7pm</li></ul></div>
+      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li data-cfg-address>Bengaluru, Karnataka</li><li data-cfg-phone>+91 80 0000 0000</li><li data-cfg-email>hello@haproperty.in</li><li data-cfg-hours>Mon to Sat, 10am to 7pm</li></ul></div>
     </div>
     <p class="disc">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices marked * exclude stamp duty, registration charges, GST where applicable and other statutory charges. Images are representative. Please verify project details, including RERA registration, on the Karnataka RERA website before purchase.</p>
     <div class="bot"><span>© 2026 HA Property. Bengaluru.</span><span>Phone and email are placeholders. Photography from Unsplash, used as preview imagery.</span></div>
   </div>
 </footer>
-<div class="cur" aria-hidden="true">View</div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

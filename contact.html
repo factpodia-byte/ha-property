@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About and contact · HA Property</title>
-<meta name="claude:search" content="About and contact page for HA Property, a Bengaluru luxury real estate advisory. Includes an enquiry form, the company story, six legal due-diligence checks, a five-step buying process and an FAQ on khata, RERA, plots and NRI buying.">
+<meta name="description" content="Enquire with HA Property Bengaluru, schedule a site visit, or read our 6-point legal diligence standard and buyer's guide.">
+<link rel="canonical" href="https://ha-property-ampex1.vercel.app/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About and contact · HA Property">
+<meta property="og:image" content="https://ha-property-ampex1.vercel.app/img/villa-garden-s.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
@@ -50,8 +54,8 @@
 <header class="hd paper">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="HA Property, home"><svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92V40a32 32 0 0 1 64 0v52"/><path d="M24 92V54M56 92V54M22 56l18-18 18 18M24 72h32"/></svg><div><b>HA PROPERTY</b><small>BENGALURU</small></div></a>
-    <nav class="nav" aria-label="Main"><a class="ul" href="properties.html">Properties</a><a class="ul" href="locations.html">Locations</a><a class="ul" href="contact.html#about">About us</a><a class="ul" href="contact.html#faq">Buyer's guide</a><a class="ul" href="contact.html#enquire">Contact</a></nav>
-    <a class="tel" href="tel:+918000000000">+91 80 0000 0000</a>
+    <nav class="nav" aria-label="Main"><a class="ul" href="properties.html">Properties</a><a class="ul" href="locations.html">Locations</a><a class="ul" href="contact.html#about">About us</a><a class="ul" href="contact.html#faq">Buyer's guide</a><a class="ul" href="contact.html#enquire" aria-current=page>Contact</a></nav>
+    <a class="tel" data-cfg-phone href="tel:+918000000000">+91 80 0000 0000</a>
     <a class="btn" href="contact.html#enquire"><span>Book a site visit</span></a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -66,21 +70,22 @@
       <h1><span class="mask"><span>Talk to us</span></span></h1>
       <p class="lede" style="margin-top:24px">Tell us what you are looking for. An advisor will call you back with a shortlist of three to five properties that fit.</p>
       <div class="info">
-        <div><span>Office</span>Bengaluru, Karnataka</div>
-        <div><span>Phone</span>+91 80 0000 0000</div>
-        <div><span>Email</span>hello@haproperty.in</div>
-        <div><span>Hours</span>Monday to Saturday, 10am to 7pm</div>
+        <div><span>Office</span><span data-cfg-address>Bengaluru, Karnataka</span></div>
+        <div><span>Phone</span><a data-cfg-phone href="tel:+918000000000">+91 80 0000 0000</a></div>
+        <div><span>Email</span><a data-cfg-email href="mailto:hello@haproperty.in">hello@haproperty.in</a></div>
+        <div><span>Hours</span><span data-cfg-hours>Monday to Saturday, 10am to 7pm</span></div>
       </div>
-      <p class="note" style="margin-top:14px">Phone and email shown are placeholders.</p>
+      <p style="margin-top:22px"><a class="btn line" id="contact-wa-link" href="#" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span><span class="ar">→</span></a></p>
+      <p class="note" style="margin-top:14px">Phone and email shown are configurable placeholders in <code>js/config.js</code>.</p>
     </div>
     <div class="fbox">
-      <form data-enq novalidate>
+      <form data-enq data-source="contact-page" novalidate>
         <label class="fld">Full name<input name="name" autocomplete="name" id="c-name"></label>
         <label class="fld">Mobile<input name="phone" type="tel" inputmode="tel" autocomplete="tel" id="c-phone"></label>
-        <label class="fld">Looking for<select id="c-type"><option>A villa</option><option>A plot in a gated community</option><option>A luxury apartment or penthouse</option><option>Not sure yet</option></select></label>
-        <label class="fld">Budget<select id="c-bud"><option>Under ₹3 Cr</option><option>₹3 Cr to ₹8 Cr</option><option>₹8 Cr to ₹15 Cr</option><option>Above ₹15 Cr</option></select></label>
-        <label class="fld w">Preferred areas<select id="c-area"><option>North Bengaluru</option><option>East Bengaluru and Whitefield</option><option>Sarjapur Road</option><option>Central Bengaluru</option><option>Open to suggestions</option></select></label>
-        <label class="fld w">Anything else we should know<textarea id="c-msg" placeholder="For example: ready to move by June, near a good school, NRI buyer"></textarea></label>
+        <label class="fld">Email<input name="email" type="email" autocomplete="email" id="c-email"></label>
+        <label class="fld">Budget<select name="budget" id="c-bud"><option>Under ₹3 Cr</option><option>₹3 Cr to ₹8 Cr</option><option>₹8 Cr to ₹15 Cr</option><option>Above ₹15 Cr</option><option>Rental / Lease</option></select></label>
+        <label class="fld w">Preferred property<select name="property" id="c-prop"><option>General / Off-Market Shortlist</option></select></label>
+        <label class="fld w">Anything else we should know<textarea name="message" id="c-msg" placeholder="For example: ready to move by June, near a good school, NRI buyer"></textarea></label>
         <button class="btn" type="submit"><span>Request a call back</span><span class="ar">→</span></button>
         <p class="ok w" role="status"></p>
       </form>
@@ -146,14 +151,15 @@
     <div class="top">
       <div><p class="big">HA Property is a Bengaluru real estate advisory for villas, gated community plots and luxury apartments.</p></div>
       <div><h4>Explore</h4><ul><li><a class="ul" href="properties.html#villas">Villas</a></li><li><a class="ul" href="properties.html#plots">Gated plots</a></li><li><a class="ul" href="properties.html#residences">Residences</a></li><li><a class="ul" href="locations.html">Locations</a></li></ul></div>
-      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li><li><a class="ul" href="contact.html#about">About HA Property</a></li></ul></div>
-      <div><h4>Visit</h4><ul><li>Bengaluru, Karnataka</li><li>+91 80 0000 0000</li><li>hello@haproperty.in</li><li>Mon to Sat, 10am to 7pm</li></ul></div>
+      <div><h4>Buyer's guide</h4><ul><li><a class="ul" href="contact.html#standard">Documents we verify</a></li><li><a class="ul" href="contact.html#faq">Khata and RERA explained</a></li><li><a class="ul" href="contact.html#faq">NRI buyers</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li data-cfg-address>Bengaluru, Karnataka</li><li data-cfg-phone>+91 80 0000 0000</li><li data-cfg-email>hello@haproperty.in</li><li data-cfg-hours>Mon to Sat, 10am to 7pm</li></ul></div>
     </div>
     <p class="disc">Disclaimer: The content on this website is for information only and does not constitute an offer or contract. Prices marked * exclude stamp duty, registration charges, GST where applicable and other statutory charges. Images are representative. Please verify project details, including RERA registration, on the Karnataka RERA website before purchase.</p>
     <div class="bot"><span>© 2026 HA Property. Bengaluru.</span><span>Phone and email are placeholders. Photography from Unsplash, used as preview imagery.</span></div>
   </div>
 </footer>
-<div class="cur" aria-hidden="true">View</div>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

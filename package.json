@@ -1,0 +1,6 @@
+{
+  "name": "ha-property-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "HA Property Bengaluru luxury real-estate platform with Vercel Serverless API"
+}

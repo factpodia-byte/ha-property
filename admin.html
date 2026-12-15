@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | HA Property</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body { background: var(--paper); }
+    .admin-wrap { padding-top: 108px; padding-bottom: 72px; }
+    .login-card {
+      max-width: 440px;
+      margin: 48px auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+    .login-card h1 { font-size: 32px; color: var(--green); margin-bottom: 8px; }
+    .login-card form { display: grid; gap: 16px; margin-top: 22px; }
+    .demo-hint {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .dash-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 900px) { .kpis { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 500px) { .kpis { grid-template-columns: 1fr; } }
+    .kpi {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 20px 22px;
+    }
+    .kpi span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute); }
+    .kpi b { display: block; font: 600 32px/1.1 var(--serif); color: var(--green); margin-top: 8px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .tabs button {
+      padding: 12px 20px;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      font: 600 14px var(--sans);
+      color: var(--mute);
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] {
+      color: var(--green);
+      border-bottom-color: var(--brass);
+    }
+
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .toolbar input, .toolbar select {
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      font: 400 14px var(--sans);
+      background: #FFFFFF;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mute);
+      background: var(--paper);
+    }
+    .thumb {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--green);
+    }
+    .inline-input {
+      width: 90px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      font: 500 13px var(--sans);
+    }
+    .inline-select {
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      font: 500 13px var(--sans);
+      background: #FFFFFF;
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-xs {
+      padding: 6px 10px;
+      font: 500 12px var(--sans);
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--green);
+      cursor: pointer;
+    }
+    .btn-xs:hover { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+    .btn-xs.del:hover { background: #9b2c2c; border-color: #9b2c2c; color: #FFFFFF; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 22, 40, 0.72);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      background: #FFFFFF;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+    .modal .w { grid-column: 1 / -1; }
+    @media (max-width: 600px) { .modal form { grid-template-columns: 1fr; } }
+    .img-previews {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .img-chip {
+      position: relative;
+      width: 84px;
+      height: 64px;
+      border: 1px solid var(--line);
+    }
+    .img-chip img { width: 100%; height: 100%; object-fit: cover; }
+    .img-chip button {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 0;
+      background: #9b2c2c;
+      color: #FFFFFF;
+      font-size: 11px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body data-no-wa="1">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="hd paper">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="HA Property, Home">
+        <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 92V40a32 32 0 0 1 64 0v52"/>
+          <path d="M24 92V54M56 92V54M22 56l18-18 18 18M24 72h32"/>
+        </svg>
+        <div><b>HA PROPERTY</b><small>ADMIN PORTAL</small></div>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="ul" href="index.html">View Public Site</a>
+        <a class="ul" href="properties.html">Listings</a>
+        <a class="ul" href="admin.html" aria-current="page">Admin</a>
+      </nav>
+      <button class="btn sm line" id="btn-logout" type="button" hidden>Sign Out</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap admin-wrap">
+    <!-- Login Gate -->
+    <section id="auth-gate" class="login-card">
+      <div class="kicker">Protected Route</div>
+      <h1>Admin Sign In</h1>
+      <p class="note">Only authenticated HA Property administrators can manage listings and customer enquiries.</p>
+      <form id="login-form" novalidate>
+        <label class="fld">Admin Email<input id="l-email" type="email" required autocomplete="username" placeholder="admin@haproperty.in"></label>
+        <label class="fld">Password<input id="l-pass" type="password" required autocomplete="current-password" placeholder="Enter password"></label>
+        <button class="btn" type="submit">Sign In to Dashboard</button>
+        <p class="form-msg" id="login-msg" role="status"></p>
+      </form>
+      <div class="demo-hint">
+        <strong>Preview / Default Credentials:</strong><br>
+        Email: <code>admin@haproperty.in</code><br>
+        Password: <code>HAProperty@2026</code><br>
+        <small>Set <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code>, and <code>SESSION_SECRET</code> in Vercel Environment Variables for production.</small>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dash-app" hidden>
+      <div class="dash-top">
+        <div>
+          <div class="kicker">HA Property Management</div>
+          <h1 style="font-size:clamp(28px,3vw,40px);color:var(--green)">Admin Dashboard</h1>
+          <p class="note" id="auth-mode-note"></p>
+        </div>
+        <button class="btn" id="btn-add-prop" type="button">+ Add Property</button>
+      </div>
+
+      <div class="kpis" id="kpi-grid"></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="props">Properties Inventory</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="enqs">Customer Enquiries</button>
+      </div>
+
+      <!-- Properties Tab -->
+      <div class="panel" id="tab-props">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="ap-search" type="search" placeholder="Search title or location...">
+            <select id="ap-type">
+              <option value="all">All Types</option>
+              <option value="villa">Villas</option>
+              <option value="plot">Gated Plots</option>
+              <option value="residence">Apartments</option>
+            </select>
+            <select id="ap-status">
+              <option value="all">All Availability</option>
+              <option value="Ready to move">Ready to move</option>
+              <option value="Possession 2027">Possession 2027</option>
+              <option value="Approved layout">Approved layout</option>
+              <option value="Sold">Sold</option>
+              <option value="Rented">Rented</option>
+            </select>
+          </div>
+          <span class="note" id="ap-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Property</th>
+                <th>Type &amp; Listing</th>
+                <th>Price (Cr / Mo)</th>
+                <th>Availability</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ap-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Enquiries Tab -->
+      <div class="panel" id="tab-enqs" hidden>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="ae-search" type="search" placeholder="Search name, phone, email, property...">
+            <select id="ae-status">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+              <option value="Closed">Closed</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </div>
+          <button class="btn line sm" id="btn-export-csv" type="button">Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Preferred Property</th>
+                <th>Budget &amp; Visit</th>
+                <th>Message</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ae-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add / Edit Property Modal -->
+    <div class="modal-backdrop" id="prop-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modal-title" style="font-size:28px;color:var(--green)">Add Property</h2>
+          <button class="btn-xs" id="modal-close" type="button">Close ✕</button>
+        </div>
+        <form id="prop-form" novalidate>
+          <input type="hidden" id="pf-id">
+          <label class="fld w">Property Title *<input id="pf-name" required placeholder="e.g. The Banyan Villa"></label>
+          <label class="fld">Property Type
+            <select id="pf-type">
+              <option value="villa">Villa</option>
+              <option value="plot">Gated Plot</option>
+              <option value="residence">Luxury Apartment</option>
+            </select>
+          </label>
+          <label class="fld">Listing Type
+            <select id="pf-listing">
+              <option value="sale">For Sale</option>
+              <option value="rent">For Rent</option>
+            </select>
+          </label>
+          <label class="fld">Location Corridor *
+            <select id="pf-loc">
+              <option value="Whitefield">Whitefield</option>
+              <option value="Sarjapur Road">Sarjapur Road</option>
+              <option value="Electronic City">Electronic City</option>
+              <option value="Marathahalli">Marathahalli</option>
+              <option value="Hebbal">Hebbal</option>
+              <option value="Yelahanka">Yelahanka</option>
+              <option value="HSR Layout">HSR Layout</option>
+              <option value="Devanahalli">Devanahalli</option>
+              <option value="Central Bengaluru">Central Bengaluru</option>
+            </select>
+          </label>
+          <label class="fld">Micro-Market / Address *<input id="pf-area" required placeholder="e.g. Off Varthur Road, Whitefield"></label>
+          <label class="fld">Price (₹ Cr for Sale, or ₹/mo for Rent) *<input id="pf-price" type="number" step="0.01" min="0" required placeholder="e.g. 7.5"></label>
+          <label class="fld">Availability Status
+            <select id="pf-st">
+              <option value="Ready to move">Ready to move</option>
+              <option value="Possession 2027">Possession 2027</option>
+              <option value="Approved layout">Approved layout</option>
+              <option value="Available">Available</option>
+              <option value="Sold">Sold</option>
+              <option value="Rented">Rented</option>
+            </select>
+          </label>
+          <label class="fld">Bedrooms<input id="pf-beds" type="number" min="0" value="4"></label>
+          <label class="fld">Bathrooms<input id="pf-baths" type="number" min="0" value="4"></label>
+          <label class="fld">Area (sq ft) *<input id="pf-sq" type="number" min="100" required value="3500"></label>
+          <label class="fld">Configuration Label<input id="pf-bhk" placeholder="e.g. 4 BHK or 40 × 60 Plot" value="4 BHK"></label>
+          <label class="fld w">RERA / Approval Reference<input id="pf-rera" placeholder="e.g. PRM/KA/RERA/1251/XXX"></label>
+          <label class="fld w">Property Description<textarea id="pf-story" placeholder="Describe architecture, layout, and key highlights..."></textarea></label>
+          <label class="fld w">Amenities (comma-separated)<input id="pf-amenities" placeholder="Private Pool, Clubhouse, 24/7 Security, EV Charging"></label>
+          <div class="fld w">
+            Upload Property Images (automatically resized for fast loading)
+            <input id="pf-img-upload" type="file" accept="image/*" multiple>
+            <div class="img-previews" id="pf-img-previews"></div>
+          </div>
+          <label class="fld w" style="display:flex;align-items:center;gap:10px;grid-auto-flow:column;justify-content:start">
+            <input id="pf-featured" type="checkbox" style="width:18px;min-height:18px"> Feature on Homepage Carousel
+          </label>
+          <div class="w" style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <button class="btn" type="submit">Save Property</button>
+            <p class="form-msg" id="pf-msg" role="status" style="margin:0"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
