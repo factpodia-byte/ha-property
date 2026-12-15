@@ -38,7 +38,15 @@
       el.textContent = CFG.officeHours || 'Monday to Saturday, 10am to 7pm';
     });
 
-    if (!$('.wa-float') && !document.body.dataset.noWa) {
+    // While contact details are still placeholders, hide every phone/WhatsApp entry point
+    // so no visitor is sent to a dead number. Set isSampleContact:false in js/config.js to show them.
+    if (CFG.isSampleContact) {
+      const st = document.createElement('style');
+      st.textContent = '[data-cfg-phone],.tel,.wa-float,a[href^="https://wa.me/"],a[href^="tel:"]{display:none!important}';
+      document.head.appendChild(st);
+    }
+
+    if (!$('.wa-float') && !document.body.dataset.noWa && !CFG.isSampleContact) {
       const a = document.createElement('a');
       a.className = 'wa-float';
       a.target = '_blank';
