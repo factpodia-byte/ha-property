@@ -18,3 +18,10 @@ All three are REQUIRED. There are no defaults: if any is missing or too weak, ad
 - **Upstash Redis / Vercel KV is REQUIRED** (Vercel Marketplace; sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Without it, enquiry forms return an error asking visitors to use WhatsApp, and admin edits are refused. Nothing is ever saved to temporary storage.
 - Admin is at `/admin.html` (not linked from the public site). Login is limited to 5 failed attempts per 15 minutes per IP.
 - Admin photo uploads are stored inside KV (JPEG, max about 180KB each, 8 per property). Move to Vercel Blob if you outgrow this.
+
+## 4. Launch switch
+The site currently shows sample homes, so `vercel.json` sends `X-Robots-Tag: noindex, nofollow` on every page. On launch day:
+1. Set the real phone, WhatsApp, email and office in `js/config.js` and set `isSampleContact: false`.
+2. Replace the sample homes with real ones, each with its RERA number or approval reference.
+3. Remove the "Sample listing" notes from `index.html`, `properties.html` and `property.html`.
+4. Delete the `X-Robots-Tag` entry under `"/(.*)"` in `vercel.json`. Keep the one for `/admin.html`.

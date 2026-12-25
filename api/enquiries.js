@@ -26,11 +26,11 @@ module.exports = async (req, res) => {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
 
     if (!hasKv()) {
-      return res.status(503).json({ error: 'We could not record your enquiry right now. Please message us on WhatsApp.' });
+      return res.status(503).json({ error: 'Your enquiry was not sent. Please try again in a few minutes.' });
     }
 
     const n = await hit(`ha_enq_rate:${clientIp(req)}`, 3600);
-    if (n !== null && n > 10) return res.status(429).json({ error: 'Too many enquiries from this connection. Please try again later or use WhatsApp.' });
+    if (n !== null && n > 10) return res.status(429).json({ error: 'Too many enquiries from this connection. Please try again later.' });
 
     const enquiry = {
       id: 'enq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
     };
 
     const saved = await addEnquiry(enquiry);
-    if (!saved) return res.status(503).json({ error: 'We could not record your enquiry right now. Please message us on WhatsApp.' });
+    if (!saved) return res.status(503).json({ error: 'Your enquiry was not sent. Please try again in a few minutes.' });
     return res.status(201).json({ enquiry });
   }
 

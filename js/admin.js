@@ -286,7 +286,7 @@
       const headers = ['Date', 'Name', 'Phone', 'Email', 'Property', 'Budget', 'VisitDate', 'Status', 'Message'];
       const rows = enquiries.map(e => [
         e.createdAt, e.name, e.phone, e.email, e.property, e.budget, e.visitDate, e.status, e.message
-      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      ].map(v => `"${String(v || '').replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""')}"`).join(','));
       const csv = [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
@@ -347,7 +347,7 @@
         baths: Number($('#pf-baths').value || 0),
         sq,
         bhk: $('#pf-bhk').value.trim() || '4 BHK',
-        rera: $('#pf-rera').value.trim() || 'Documents Verified',
+        rera: $('#pf-rera').value.trim() || '',
         story: $('#pf-story').value.trim(),
         amenities: $('#pf-amenities').value.split(',').map(s => s.trim()).filter(Boolean),
         img: modalImages.length ? modalImages : ['villa-dusk'],
