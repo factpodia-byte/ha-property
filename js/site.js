@@ -39,10 +39,10 @@
     });
 
     // While contact details are still placeholders, hide every phone/WhatsApp entry point
-    // so no visitor is sent to a dead number. Set isSampleContact:false in js/config.js to show them.
+    // so no visitor is sent to a dead number or mailbox. Set isSampleContact:false in js/config.js to show them.
     if (CFG.isSampleContact) {
       const st = document.createElement('style');
-      st.textContent = '[data-cfg-phone],.tel,.wa-float,a[href^="https://wa.me/"],a[href^="tel:"]{display:none!important}';
+      st.textContent = '[data-cfg-phone],[data-cfg-email],.info div:has([data-cfg-phone]),.info div:has([data-cfg-email]),.tel,.card-wa,#p-wa-btn,#contact-wa-link,.wa-float,a[href^="https://wa.me/"],a[href^="tel:"]{display:none!important}';
       document.head.appendChild(st);
     }
 
@@ -78,7 +78,7 @@
           </div>
           <div class="sub">${esc(x.area)}</div>
           <div class="sp"><span>${bedsInfo}</span><span>${inr(x.sq)} sq ft</span></div>
-          <div class="rera">${esc(x.rera || 'Documents verified')}</div>
+          <div class="rera">${esc(x.rera || 'RERA details on request')}</div>
         </a>
         <div class="card-actions">
           <a class="ul" href="${detailUrl}">View Details →</a>
@@ -212,7 +212,7 @@
       } catch (err) {
         ok.style.display = 'block';
         ok.classList.add('err');
-        ok.textContent = err.message || 'Unable to submit right now. Please try WhatsApp.';
+        ok.textContent = err.message || 'Your enquiry was not sent. Please try again in a few minutes.';
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -312,7 +312,8 @@
     if (pd) {
       const show = () => {
         const targetId = new URLSearchParams(location.search).get('id') || location.hash.slice(1);
-        const x = L.find(p => p.id === targetId) || L[0];
+        const x = targetId ? L.find(p => p.id === targetId) : L[0];
+        if (!x) { location.replace('properties.html'); return; } // sold or removed: never show a different home
         document.title = x.n + ' · HA Property';
         const priceText = DATA.formatPrice(x);
         $('#p-title').innerHTML = `<span class="mask"><span>${esc(x.n)}</span></span>`;
@@ -322,7 +323,7 @@
         $('#p-facts').innerHTML = [
           ['Configuration', x.bhk],
           [x.k === 'plot' ? 'Plot area' : 'Built-up area', inr(x.sq) + ' sq ft'],
-          ['Verification', x.rera || 'Documents checked'],
+          ['RERA and approvals', x.rera || 'On request'],
           ['Status', x.st]
         ].map(([a, b]) => `<div><span>${a}</span><b>${esc(b)}</b></div>`).join('');
         const imgs = x.img && x.img.length ? x.img : ['villa-dusk'];
@@ -367,12 +368,13 @@
       document.addEventListener('keydown', e => { if (!lb || lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); });
 
       const d = new Date(), days = [];
+      const ymd = t => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; // local date, not UTC
       for (let i = 1; days.length < 6; i++) { const t = new Date(d); t.setDate(d.getDate() + i); if (t.getDay() !== 0) days.push(t); }
       const daysEl = $('#days');
       if (daysEl) {
-        daysEl.innerHTML = days.map((t, i) => `<button type="button" data-day="${t.toISOString().slice(0, 10)}" aria-pressed="${i === 0}"><small>${t.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString('en-IN', { month: 'short' })}</small></button>`).join('');
+        daysEl.innerHTML = days.map((t, i) => `<button type="button" data-day="${ymd(t)}" aria-pressed="${i === 0}"><small>${t.toLocaleDateString('en-IN', { weekday: 'short' })}</small><b>${t.getDate()}</b><small>${t.toLocaleDateString('en-IN', { month: 'short' })}</small></button>`).join('');
         const form = $('#p-enq-form');
-        if (form) form.dataset.selectedDay = days[0].toISOString().slice(0, 10);
+        if (form) form.dataset.selectedDay = ymd(days[0]);
         daysEl.addEventListener('click', e => {
           const b = e.target.closest('button'); if (!b) return;
           $$('#days button').forEach(x => x.setAttribute('aria-pressed', x === b));
